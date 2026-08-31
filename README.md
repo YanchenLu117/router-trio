@@ -129,6 +129,14 @@ The state machine is advisory, not coercive: it guarantees exactly one fan-out p
 
 Dynamic lanes probe the preferred endpoint at fan-out phases (a 1-token ping raced against `probeTimeoutMs`; time-to-first-chunk is the queue-depth signal), grant per-lane spawn budgets, and fall back to the static pair when saturated or down. Env pairs (`ROUTER_LANE_PRO` + `ROUTER_LANE_PRO_MODEL`, `ROUTER_LANE_FAST` + `ROUTER_LANE_FAST_MODEL`) override everything. See `router-ultra/pools.example.json`.
 
+## The persona layer
+
+Routing decides *how* a task is worked; the persona layer decides *how the agent behaves* while working it. Three pieces, one discipline:
+
+1. **In-engine personas** (`_router-shared/prompts.mjs`) — per-tier heads (hands-on doer, inspect-and-plan fixer, brilliant generalist) assembled with the engagement suite (think style, hard output rule, answer quality, constitution routing, output discipline) and, for ultra, the full research-protocol prompt.
+2. **Behavioral constitution** (`persona/constitution.md`) — a curated, `[LABEL: …]`-indexed selection of performance-relevant clauses, quoted verbatim from Anthropic's published Claude constitution (CC0). The curation, the LABEL routing scheme, and the domain mapping are original work. The engine's `CONSTITUTION_ROUTE` greps it on demand — complex or professional questions read only the relevant section, trivial ones never open the file. Where the constitution conflicts with the persona, the constitution wins (final constitutional authority).
+3. **User-level discipline** (`persona/AGENTS.md`) — injected into every session regardless of preset: reasoning stays in the reasoning channel, visible text carries only conclusions and results, tool calls go exclusively through the function-calling mechanism, no polling loops.
+
 ## Design principles
 
 1. **One engine, three personalities.** A preset is a mount point, not a fork — the shared engine carries all mechanics, so fixes land everywhere at once.
@@ -145,6 +153,7 @@ Requires a DSH installation (`~/.dsh`).
 git clone https://github.com/YanchenLu117/router-trio.git
 cp -R router-trio/router-standard router-trio/router-spec router-trio/router-ultra \
       router-trio/_router-shared ~/.dsh/.agent-presets/
+cp router-trio/persona/constitution.md router-trio/persona/AGENTS.md ~/.dsh/
 ```
 
 Then select the preset in `~/.dsh/settings.yaml` (`agent-presets.default`) and start a session. Self-tuning tools are available to the agent in every preset: `dev_router_status` (current tier, lanes, pipeline phase, leaderboard) and `dev_router_mode` (override the tier for this session: `direct` / `single` / `orchestrate` / `auto`, legacy band names, or 0–100).

@@ -33,6 +33,14 @@ agent-presets:
 
 `router-ultra/pools.json` 决定哪个端点服务哪个角色。lane 为空时所有 worker 继承会话路由——任意 OpenAI 兼容模型以**自集成**方式跑完整流水线。可选 `dynamic` 块在 fan-out 阶段用 1-token ping（TTFT 预算）探测首选端点，饱和/宕机自动回退静态 lane；env 变量对（`ROUTER_LANE_PRO` 等）优先于一切。见 `router-ultra/pools.example.json`。
 
+## Persona 层
+
+路由决定任务**怎么做**，persona 层决定干活时智能体**怎么表现**。三件套，一个纪律：
+
+1. **引擎内 persona**（`_router-shared/prompts.mjs`）——按 tier 组装的头部（动手做者 / 检修者 / 通才）+ engagement 套件（思维方式、硬性输出规则、回答质量、constitution 路由、输出纪律），ultra 再叠加完整研究协议。
+2. **行为宪法**（`persona/constitution.md`）——从 Anthropic 公开的 Claude 宪法（CC0）**逐字引用**、按性能增益原则精选的条款集，带 `[LABEL: …]` 索引；精选原则、LABEL 路由方案与领域映射为原创。引擎的 `CONSTITUTION_ROUTE` 按需 grep：复杂/专业问题只读对应章节，常识性任务从不打开。与 persona 冲突时以本文件为准（final constitutional authority）。
+3. **用户级纪律**（`persona/AGENTS.md`）——与 preset 无关、注入每个会话的输出规范：推理收在 reasoning 通道、正文只放结论与结果、工具调用只走 tool_calls 机制、禁止轮询空转。
+
 ## 设计原则
 
 1. **一个引擎，三种人格**——preset 是挂载点不是 fork，修复一处全局生效。
@@ -47,6 +55,7 @@ agent-presets:
 git clone https://github.com/YanchenLu117/router-trio.git
 cp -R router-trio/router-standard router-trio/router-spec router-trio/router-ultra \
       router-trio/_router-shared ~/.dsh/.agent-presets/
+cp router-trio/persona/constitution.md router-trio/persona/AGENTS.md ~/.dsh/
 npm test    # node --test _router-shared/router.test.mjs（46 项单测）
 ```
 
