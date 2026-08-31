@@ -1,0 +1,14 @@
+{
+  "lanes": {
+    "pro":  { "provider": "local-deepseek-v4-pro", "model": "DeepSeek-V4-Pro-0813" },
+    "fast": { "provider": "local-deepseek-v4-flash", "model": "deepseek-v4-flash" }
+  },
+  "caps": { "maxWorkers": 3, "maxRounds": 5 },
+  "dynamic": {
+    "preferred": { "provider": "local-deepseek-v4-pro", "model": "DeepSeek-V4-Pro-0813" },
+    "fallback": { "provider": "local-deepseek-v4-flash", "model": "deepseek-v4-flash" },
+    "maxInFlight": { "pro": 1, "fast": 1 },
+    "probeTimeoutMs": 3000,
+    "cooldownMs": 30000
+  }
+}

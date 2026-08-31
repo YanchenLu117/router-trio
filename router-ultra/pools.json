@@ -1,0 +1,4 @@
+{
+  "lanes": {},
+  "caps": { "maxWorkers": 3, "maxRounds": 5 }
+}

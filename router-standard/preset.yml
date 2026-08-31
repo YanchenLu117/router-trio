@@ -1,0 +1,2 @@
+name: Router (日常)
+description: "Daily driver. Tasks are classified into direct / single (react doer or spec inspector); the first turn surfaces only the fitting tools and the full catalog returns after the first tool call. Complex work stays a careful single agent — never fan-outs. Model-agnostic personas on every tier. dev_router_status / dev_router_mode for self-tuning."

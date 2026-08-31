@@ -1,0 +1,15 @@
+{
+  "name": "router-trio",
+  "version": "3.0.0",
+  "description": "Three task-routing agent presets for DeepSeek Harness (DSH): daily single-agent routing, single-agent maximum, and a self-evolving multi-agent research ensemble — one shared engine, model-agnostic lanes.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test _router-shared/router.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Yanchen Lu"
+}
